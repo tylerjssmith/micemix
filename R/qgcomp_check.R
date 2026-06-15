@@ -1,11 +1,11 @@
 #' Tidy psi estimates from qgcomp_fit
 #'
-#' qgcomp_check_psi_tidy makes a tidy data frame of \code{psi} estimates in
+#' qgcomp_check_psi_tidy makes a tidy data frame of \code{psi} estimates in a
 #' [mice::mira] object returned by [qgcomp_fit]. This may be used to check the
 #' stability of estimates across imputed data sets. It is called by
 #' [qgcomp_check_psi_forest], which compares these estimates.
 #'
-#' @param object [mice:mira] object returned by [qgcomp_fit]
+#' @param object \code{mira} object returned by [qgcomp_fit]
 #' @param exponentiate a logical indicating whether psi estimates should be
 #'   exponentiated. Since estimates typically will be visualized as a forest
 #'   plot, this typically is not desirable (default FALSE)
@@ -15,6 +15,8 @@
 #' @section Errors:
 #' Stops if object is not a [mice::mira] object or exponentiate is not TRUE or
 #' FALSE.
+#'
+#' @importFrom broom tidy
 #'
 #' @export
 qgcomp_check_psi_tidy = function(object, exponentiate = FALSE) {
@@ -34,18 +36,20 @@ qgcomp_check_psi_tidy = function(object, exponentiate = FALSE) {
 }
 
 
-#' Make forest plot of psi estimates from qgcomp_fit
+#' Plot psi estimates from qgcomp_fit
 #'
 #' qgcomp_check_psi_forest uses [ggplot2::ggplot] to make forest plots of
 #' \code{psi} estimates from [qgcomp_fit]. This may be used to check the
 #' stability of estimates across imputed data sets.
 #'
-#' @param object [mice:mira] object returned by [qgcomp_fit]
+#' @param object [mice::mira] object returned by [qgcomp_fit]
 #' @param exponentiate a logical indicating whether psi estimates should be
 #'   exponentiated. Since estimates typically will be visualized as a forest
 #'   plot, this typically is not desirable (default FALSE)
 #'
 #' @return a [ggplot2::ggplot] object
+#'
+#' @import ggplot2
 #'
 #' @export
 qgcomp_check_psi_forest = function(object, exponentiate = FALSE) {
@@ -76,7 +80,7 @@ qgcomp_check_psi_forest = function(object, exponentiate = FALSE) {
 #' stability of estimates across imputed data sets. It is called by
 #' [qgcomp_check_psi_forest], which compares these estimates.
 #'
-#' @param object [mice:mira] object returned by [qgcomp_fit]
+#' @param object [mice::mira] object returned by [qgcomp_fit]
 #'
 #' @return a data frame
 #'
@@ -101,7 +105,7 @@ qgcomp_check_weights_tidy = function(object) {
             weight     = weights
         )
     })
-    do.call(rbind, df, list(row.names = NULL))
+    do.call(rbind, c(df, list(row.names = NULL)))
 }
 
 
@@ -110,7 +114,7 @@ qgcomp_check_weights_tidy = function(object) {
 }
 
 
-#' Make dot plots of weights from qgcomp_fit
+#' Plot weights from qgcomp_fit
 #'
 #' qgcomp_check_weights_dot uses [ggplot2::ggplot] to make dot plots of
 #' component weight estimates from [qgcomp_fit]. This may be used to check the
@@ -125,6 +129,8 @@ qgcomp_check_weights_tidy = function(object) {
 #' @section Errors:
 #' Stops if object is not a [mice::mira] object or alpha is not a number between
 #' 0 and 1.
+#'
+#' @import ggplot2
 #'
 #' @export
 qgcomp_check_weights_dot = function(object, alpha = 0.4) {

@@ -1,11 +1,9 @@
-#' Fit quantile g-computation to multiply imputed data sets
+#' Fit qgcomp with multiple imputation
 #'
-#' qgcomp_fit will fit any \code{qgcomp.*} function to multiply imputed data
-#' sets (passed as [mice::mids] object) and return a [mice::mira] object.
-#'
-#' Only \code{imp} and \code{fn} are specific to this function. For all other
-#' parameters, see qgcomp or qgcompint documentation. Note that \code{imp} takes
-#' the place of \code{data} in the qgcomp or qgcompint function.
+#' @description
+#' qgcomp_fit fits \code{qgcomp.*} functions to multiply-imputed data sets
+#' (passed as a [mice::mids] object) and returns the fitted models (as a
+#' [mice::mira] object).
 #'
 #' @param f R style formula
 #' @param imp mice::mids object containing imputed data sets
@@ -16,15 +14,23 @@
 #'   (default is [qgcomp::qgcomp.glm.noboot])
 #' @param ... arguments to qgcomp or qgcompint function such as emmvar
 #'
+#' @details
+#' The \code{imp} and \code{fn} arguments are specific to this function.
+#' \code{imp} takes the place of \code{data} in the \code{qgcomp.*} function.
+#' For other arguments, see \code{qgcomp} or \code{qgcompint} package
+#' documentation.
+#'
 #' @return a [mice::mira] object containing the separate model fits in
 #'   \code{$analyses}, along with \code{$call}, \code{$call1}, and
 #'   \code{$nmis} from the original \code{imp} object
 #'
 #' @section Errors:
-#' Stops if f is not a formula object, imp is not a mids object, expnms is not
-#' a character vector with length ≥1, q cannot be coerced to an integer between
-#' 2 and 100 and is not NULL, or fn is not a qgcomp.* function from qgcomp or
-#' qgcompint package.
+#' Stops if f is not a formula, imp is not a mids object, expnms is not a
+#' character vector with length ≥1, q cannot be coerced to an integer between
+#' 2 and 100 and is not NULL, or fn is not a qgcomp.* function from the qgcomp
+#' or qgcompint packages.
+#'
+#' @export
 #'
 #' @examples
 #' \dontrun{
@@ -45,8 +51,6 @@
 #'     fn     = qgcomp.glm.noboot
 #' )
 #' }
-#'
-#' @export
 qgcomp_fit = function(
     f,
     imp,
