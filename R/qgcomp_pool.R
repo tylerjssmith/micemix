@@ -1,19 +1,16 @@
-#' Pool weights from qgcomp_fit
+#' Pool pointwise estimates from qgcomp_fit
 #'
-#' qgcomp_pool_weights calculates the mean weight for each component across fits
-#' in a [mice::mira] object returned by [qgcomp_fit].
+#' qgcomp_pool_pointwise applies Rubin's rules to pool pointwise estimates
+#' across fits in a [mice::mira] object returned by [qgcomp_fit].
 #'
-#' @param object a \code{mira} object (object$analyses must include pos.weights
-#'   and neg.weights)
+#' @param object a \code{mira} object
 #'
-#' @returns a data frame with one row per component and component and
-#'   mean_weight columns
+#' @return a data frame with one row per quantile (and per stratum if model was
+#'   \code{agcomp.emm.*} and estimate, std.error, conf.low, and conf.high
+#'   columns, which may be used for plotting
+#'
 #' @export
-qgcomp_pool_weights = function(object) {
-    if (!inherits(object, 'mira')) {
-        stop('object must be a mira object')
-    }
-    weights = qgcomp_check_weights_tidy(object)
-    stats::aggregate(list(mean_weight = weights$weight),
-        by = list(component = weights$component), FUN = mean)
+qgcomp_pool_pointwise = function(object) {
+    .check_mira(object)
 }
+

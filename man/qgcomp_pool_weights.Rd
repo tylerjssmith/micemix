@@ -7,12 +7,13 @@
 qgcomp_pool_weights(object)
 }
 \arguments{
-\item{object}{a \code{mira} object (object$analyses must include pos.weights
-and neg.weights)}
+\item{object}{a \code{mira} object returned by \link{qgcomp_fit} where \code{fn}
+was a \code{qqgcomp.*.noboot} function (\code{object$analyses} fits must
+include \code{pos.weights} and \code{neg.weights})}
 }
 \value{
-a data frame with one row per component and component and
-mean_weight columns
+a data frame with one row per component (and per stratum if model was
+\code{agcomp.emm.*} and mean weight across fits
 }
 \description{
 qgcomp_pool_weights calculates the mean weight for each component across fits

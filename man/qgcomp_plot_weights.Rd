@@ -10,9 +10,9 @@ qgcomp_plot_weights(object)
 \item{object}{a \code{mira} object}
 }
 \value{
-a \code{ggplot2} plot
+a \link[ggplot2:ggplot]{ggplot2::ggplot} object
 }
 \description{
-qgcomp_pool_weights plots the mean weight for each component across fits in a
-\link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}.
+qgcomp_plot_weights plots the mean weight for each component pooled across
+fits in a \link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}.
 }
