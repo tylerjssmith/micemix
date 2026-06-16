@@ -2,6 +2,8 @@
 
 S3method(qgcomp_check_weights_tidy,qgcompemmfit)
 S3method(qgcomp_check_weights_tidy,qgcompfit)
+S3method(qgcomp_pool_pointwise,qgcompemmfit)
+S3method(qgcomp_pool_pointwise,qgcompfit)
 export(qgcomp_check_psi_forest)
 export(qgcomp_check_psi_tidy)
 export(qgcomp_check_weights_dot)

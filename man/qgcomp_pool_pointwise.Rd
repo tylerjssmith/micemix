@@ -2,17 +2,26 @@
 % Please edit documentation in R/qgcomp_pool_pointwise.R
 \name{qgcomp_pool_pointwise}
 \alias{qgcomp_pool_pointwise}
+\alias{qgcomp_pool_pointwise.qgcompfit}
+\alias{qgcomp_pool_pointwise.qgcompemmfit}
 \title{Pool pointwise estimates from qgcomp_fit}
 \usage{
-qgcomp_pool_pointwise(object)
+qgcomp_pool_pointwise(object, ...)
+
+\method{qgcomp_pool_pointwise}{qgcompfit}(object, ...)
+
+\method{qgcomp_pool_pointwise}{qgcompemmfit}(object, ...)
 }
 \arguments{
 \item{object}{a \code{mira} object}
+
+\item{...}{arguments to \link[qgcomp:pointwisebound.noboot]{qgcomp::pointwisebound.noboot} or
+\link[qgcompint:pointwisebound]{qgcompint::pointwisebound}}
 }
 \value{
 a data frame with one row per quantile (and per stratum if model was
-\code{agcomp.emm.*} and estimate, std.error, conf.low, and conf.high
-columns, which may be used for plotting
+\verb{agcomp.emm.*}) with columns: \code{quantile}, \code{mean.diff}, \code{se.diff},
+\code{ll.diff}, and \code{ul.diff} as well as \code{emm_level} if applicable.
 }
 \description{
 qgcomp_pool_pointwise applies Rubin's rules to pool pointwise estimates
