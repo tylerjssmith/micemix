@@ -1,9 +1,12 @@
 Package: micemix
-Title: What the Package Does (One Line, Title Case)
+Title: Use Multiple Imputation with Exposure Mixture Models
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Tyler", "Smith", , "tylerjssmith@gmail.com", role = c("aut", "cre"))
+Description: micemix provides functions for fitting exposure mixture models like
+    qgcomp and bkmr to multiply imputed datasets. This allows researchers to
+    avoid complete case analyses and handle missing data appropriately when
+    anwering questions about exposure mixtures.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
