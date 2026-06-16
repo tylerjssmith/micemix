@@ -25,14 +25,22 @@ qgcomp_plot_pointwise = function(object) {
 #' @import ggplot2
 #' @export
 qgcomp_plot_weights = function(object) {
-    .check_mira(object)
-    qgcomp_check_weights_tidy(object) |>
-        ggplot(aes(x = component, y = weight)) +
+    df = qgcomp_pool_weights(object)
+    has_emmval = 'emmval' %in% colnames(df)
+
+    p = ggplot(df, aes(x = component, y = mean_weight)) +
         geom_hline(yintercept = 0, linetype = 'dashed') +
-        geom_bar(stat = 'identity') +
+        geom_bar(stat = 'identity',
+            position = if (has_emmval) position_dodge() else 'stack') +
         labs(
             x = 'Component',
-            y = 'Weight'
+            y = 'Mean Weight'
         ) +
         theme_bw()
+
+    if(has_emmval) {
+        p = p + aes(fill = factor(emmval)) + labs(fill = 'emmval')
+    }
+
+    p
 }

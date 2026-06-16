@@ -12,10 +12,12 @@
 #'
 #' @export
 qgcomp_pool_weights = function(object) {
-    .check_mira(object)
-    .has_weight(object)
-
     weights = qgcomp_check_weights_tidy(object)
-    stats::aggregate(list(mean_weight = weights$weight),
-        by = list(component = weights$component), FUN = mean)
+
+    by = list(component = weights$component)
+    if ("emmval" %in% names(weights)) {
+        by$emmval = weights$emmval
+    }
+
+    stats::aggregate(list(mean_weight = weights$weight), by = by, FUN = mean)
 }

@@ -2,15 +2,24 @@
 #'
 #' qgcomp_check_weights_tidy makes a tidy data frame of weights from a
 #' [mice::mira] object returned by [qgcomp_fit]. This may be used to check the
-#' stability of estimates across imputed data sets. It is called by
-#' [qgcomp_check_weights_dot], which compares these estimates.
+#' stability of estimates across imputed data sets.
 #'
 #' @param object a [mice::mira] object returned by [qgcomp_fit]
+#' @param ... currently unused
 #'
-#' @return a data frame
+#' @return a data frame with imputation, component, and weight columns. If
+#'   object$analyses contained `qgcompemmfit` objects, data frame will
+#'   include an emmval column too.
 #'
 #' @export
-qgcomp_check_weights_tidy = function(object) {
+qgcomp_check_weights_tidy = function(object, ...) {
+    UseMethod('qgcomp_check_weights_tidy', object$analyses[[1]])
+}
+
+
+#' @rdname qgcomp_check_weights_tidy
+#' @export
+qgcomp_check_weights_tidy.qgcompfit = function(object, ...) {
     .check_mira(object)
     .has_weight(object)
 
@@ -23,7 +32,39 @@ qgcomp_check_weights_tidy = function(object) {
             weight     = weights
         )
     })
-    do.call(rbind, c(df, list(row.names = NULL)))
+
+    result = do.call(rbind, df)
+    rownames(result) = NULL
+    result
+}
+
+
+#' @rdname qgcomp_check_weights_tidy
+#' @export
+qgcomp_check_weights_tidy.qgcompemmfit = function(object, ...) {
+    .check_mira(object)
+    .has_weight(object)
+
+    analyses = object$analyses
+    emmvals  = analyses[[1]]$emmvals
+    df = lapply(seq_along(analyses), function(i) {
+        df_i = lapply(seq_along(emmvals), function(j) {
+            weights = getstratweights(analyses[[i]], emmval = emmvals[[j]])
+            weights = unclass(weights)
+            weights = c(weights$pos.weights, weights$neg.weights * -1)
+            data.frame(
+                imputation = i,
+                emmval     = emmvals[[j]],
+                component  = names(weights),
+                weight     = weights
+            )
+        })
+        do.call(rbind, df_i)
+    })
+
+    result = do.call(rbind, df)
+    rownames(result) = NULL
+    result
 }
 
 
@@ -33,7 +74,9 @@ qgcomp_check_weights_tidy = function(object) {
 #' component weight from [qgcomp_fit]. This may be used to check the
 #' stability of estimates across imputed data sets.
 #'
-#' @param object [mice::mira] object returned by [qgcomp_fit]
+#' @param object a [mice::mira] object returned by [qgcomp_fit]
+#' @param alpha  a number controlling transparency of the dots (passed to
+#'   `alpha` parameter of `geom_point`) (must be between 0 and 1)
 #'
 #' @return a [ggplot2::ggplot] object
 #'
@@ -41,10 +84,11 @@ qgcomp_check_weights_tidy = function(object) {
 #'
 #' @export
 qgcomp_check_weights_dot = function(object, alpha = 0.8) {
-    qgcomp_check_weights_tidy(object) |>
-        ggplot(aes(x = factor(imputation), y = weight)) +
+    df = qgcomp_check_weights_tidy(object)
+
+    p = ggplot(df, aes(x = factor(imputation), y = weight)) +
         geom_hline(yintercept = 0, linetype = 'dashed') +
-        geom_point() +
+        geom_point(alpha = alpha) +
         facet_wrap(~ component) +
         labs(
             x = 'Imputation',
@@ -55,4 +99,10 @@ qgcomp_check_weights_dot = function(object, alpha = 0.8) {
             panel.grid.minor = element_blank(),
             panel.grid.major.x = element_blank()
         )
+
+    if('emmval' %in% colnames(df)) {
+        p = p + aes(color = factor(emmval)) + labs(color = 'emmval')
+    }
+
+    p
 }

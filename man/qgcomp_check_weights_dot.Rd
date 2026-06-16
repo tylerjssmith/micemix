@@ -7,7 +7,10 @@
 qgcomp_check_weights_dot(object, alpha = 0.8)
 }
 \arguments{
-\item{object}{\link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}}
+\item{object}{a \link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}}
+
+\item{alpha}{a number controlling transparency of the dots (passed to
+\code{alpha} parameter of \code{geom_point}) (must be between 0 and 1)}
 }
 \value{
 a \link[ggplot2:ggplot]{ggplot2::ggplot} object

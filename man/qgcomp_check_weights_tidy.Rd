@@ -2,19 +2,28 @@
 % Please edit documentation in R/qgcomp_check_weights.R
 \name{qgcomp_check_weights_tidy}
 \alias{qgcomp_check_weights_tidy}
+\alias{qgcomp_check_weights_tidy.qgcompfit}
+\alias{qgcomp_check_weights_tidy.qgcompemmfit}
 \title{Tidy weights from qgcomp_fit}
 \usage{
-qgcomp_check_weights_tidy(object)
+qgcomp_check_weights_tidy(object, ...)
+
+\method{qgcomp_check_weights_tidy}{qgcompfit}(object, ...)
+
+\method{qgcomp_check_weights_tidy}{qgcompemmfit}(object, ...)
 }
 \arguments{
 \item{object}{a \link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}}
+
+\item{...}{currently unused}
 }
 \value{
-a data frame
+a data frame with imputation, component, and weight columns. If
+object$analyses contained \code{qgcompemmfit} objects, data frame will
+include an emmval column too.
 }
 \description{
 qgcomp_check_weights_tidy makes a tidy data frame of weights from a
 \link[mice:mira]{mice::mira} object returned by \link{qgcomp_fit}. This may be used to check the
-stability of estimates across imputed data sets. It is called by
-\link{qgcomp_check_weights_dot}, which compares these estimates.
+stability of estimates across imputed data sets.
 }
