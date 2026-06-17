@@ -3,6 +3,9 @@
         stop('object must be a mira object')
     }
     analyses = object$analyses
+    if (is.null(analyses)) {
+        stop('object must contain $analyses')
+    }
     if (!is.list(analyses) || length(analyses) < 1) {
         stop('object$analyses must be a non-empty list')
     }
