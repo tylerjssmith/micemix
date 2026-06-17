@@ -30,6 +30,8 @@
 #' 2 and 100 and is not NULL, or fn is not a qgcomp.* function from the qgcomp
 #' or qgcompint packages.
 #'
+#' @importFrom qgcomp qgcomp.glm.noboot
+#'
 #' @export
 #'
 #' @examples

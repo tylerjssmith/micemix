@@ -14,7 +14,6 @@ RoxygenNote: 8.0.0
 Imports: 
     broom,
     ggplot2,
-    mice
-Suggests: 
+    mice,
     qgcomp,
     qgcompint

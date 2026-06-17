@@ -11,6 +11,8 @@
 #'   object$analyses contained `qgcompemmfit` objects, data frame will
 #'   include an emmval column too.
 #'
+#' @importFrom qgcompint getstratweights
+#'
 #' @export
 qgcomp_check_weights_tidy = function(object, ...) {
     UseMethod('qgcomp_check_weights_tidy', object$analyses[[1]])

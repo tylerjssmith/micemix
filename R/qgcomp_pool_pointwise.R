@@ -11,6 +11,9 @@
 #'   `agcomp.emm.*`) with columns: `quantile`, `mean.diff`, `se.diff`,
 #'   `ll.diff`, and `ul.diff` as well as `emm_level` if applicable.
 #'
+#' @importFrom qgcomp pointwisebound.noboot
+#' @importFrom qgcompint pointwisebound
+#'
 #' @export
 qgcomp_pool_pointwise = function(object, ...) {
     UseMethod('qgcomp_pool_pointwise', object$analyses[[1]])
@@ -68,7 +71,7 @@ qgcomp_pool_pointwise.qgcompemmfit = function(object, ...) {
         m    = nrow(g)
         qbar = mean(g$mean.diff)
         ubar = mean(g$se.diff^2)
-        b    = var(g$mean.diff)
+        b    = stats::var(g$mean.diff)
         if (is.na(b)) b = 0
 
         t_var     = ubar + (1 + 1 / m) * b
