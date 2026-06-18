@@ -1,0 +1,2 @@
+library(qgcomp)
+library(qgcompint)
