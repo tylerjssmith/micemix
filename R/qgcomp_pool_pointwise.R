@@ -69,17 +69,19 @@ qgcomp_pool_pointwise.qgcompemmfit = function(object, ...) {
 
     pooled = lapply(groups, function(g) {
         m    = nrow(g)
-        qbar = mean(g$mean.diff)
-        ubar = mean(g$se.diff^2)
-        b    = stats::var(g$mean.diff)
+        qbar = mean(g$mean.diff)           # Pooled point estimate
+        ubar = mean(g$se.diff^2)           # Within-imputation variance
+        b    = stats::var(g$mean.diff)     # Between-imputation variance
         if (is.na(b)) b = 0
 
-        t_var     = ubar + (1 + 1 / m) * b
-        se_pooled = sqrt(t_var)
+        t_var     = ubar + (1 + 1 / m) * b # Total variance
+        se_pooled = sqrt(t_var)            # Pooled standard error
 
+        # Confidence intervals
         if (se_pooled > 0) {
-            df_rubin = (m - 1) * (1 + ubar / ((1 + 1 / m) * b))^2
-            tcrit    = stats::qt(0.975, df_rubin)
+            # TODO: Re-implement using Barnard and Rubin (1999) df
+            df_old = (m - 1) * (1 + ubar / ((1 + 1 / m) * b))^2
+            tcrit  = stats::qt(0.975, df_old)
             ll = qbar - tcrit * se_pooled
             ul = qbar + tcrit * se_pooled
         } else {
@@ -89,9 +91,9 @@ qgcomp_pool_pointwise.qgcompemmfit = function(object, ...) {
 
         out = g[1, by, drop = FALSE]
         out$mean.diff = qbar
-        out$se.diff    = se_pooled
-        out$ll.diff    = ll
-        out$ul.diff    = ul
+        out$se.diff   = se_pooled
+        out$ll.diff   = ll
+        out$ul.diff   = ul
         out
     })
 

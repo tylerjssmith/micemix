@@ -23,7 +23,7 @@ qgcomp_check_weights_tidy = function(object, ...) {
 #' @export
 qgcomp_check_weights_tidy.qgcompfit = function(object, ...) {
     .check_mira(object)
-    .has_weight(object)
+    .check_weights(object)
 
     analyses = object$analyses
     df = lapply(seq_along(analyses), function(i) {
@@ -45,7 +45,7 @@ qgcomp_check_weights_tidy.qgcompfit = function(object, ...) {
 #' @export
 qgcomp_check_weights_tidy.qgcompemmfit = function(object, ...) {
     .check_mira(object)
-    .has_weight(object)
+    .check_weights(object)
 
     analyses = object$analyses
     emmvals  = analyses[[1]]$emmvals
@@ -86,6 +86,9 @@ qgcomp_check_weights_tidy.qgcompemmfit = function(object, ...) {
 #'
 #' @export
 qgcomp_check_weights_dot = function(object, alpha = 0.8) {
+    if (!is.numeric(alpha) || alpha < 0 || alpha > 1) {
+        stop('alpha must be a number between 0 and 1')
+    }
     df = qgcomp_check_weights_tidy(object)
 
     p = ggplot(df, aes(x = factor(imputation), y = weight)) +

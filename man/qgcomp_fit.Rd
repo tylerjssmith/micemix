@@ -9,59 +9,67 @@ qgcomp_fit(f, imp, expnms, q = 4L, fn = qgcomp.glm.noboot, ...)
 \arguments{
 \item{f}{R style formula}
 
-\item{imp}{mice::mids object containing imputed data sets}
+\item{imp}{\code{mids} object}
 
 \item{expnms}{character vector of exposures of interest}
 
-\item{q}{number of quantiles used to create quantile indicator variables
-must be an integer between 2 and 100 inclusive, or null (default is 4)}
+\item{q}{NULL or number of quantiles used to create quantile indicator
+variables (must be an integer between 2 and 100 inclusive, or NULL; default
+is 4)}
 
-\item{fn}{qgcomp or qgcompint function
-(default is \link[qgcomp:qgcomp.glm.noboot]{qgcomp::qgcomp.glm.noboot})}
+\item{fn}{a \verb{qgcomp.*} or \verb{qgcomp.emm.*} function (default is
+\link[qgcomp:qgcomp.glm.noboot]{qgcomp::qgcomp.glm.noboot})}
 
-\item{...}{arguments to qgcomp or qgcompint function such as emmvar}
+\item{...}{additional arguments to \verb{qgcomp.*} or \verb{qgcomp.emm.*} function such
+as \code{emmvar}, which is required for \verb{qgcomp.emm.*} functions}
 }
 \value{
-a \link[mice:mira]{mice::mira} object containing the separate model fits in
-\code{$analyses}, along with \code{$call}, \code{$call1}, and
-\code{$nmis} from the original \code{imp} object
+a \code{mira} object containing the separate model fits in \verb{$analyses},
+along with \verb{$call}, \verb{$call1}, and \verb{$nmis}
 }
 \description{
-qgcomp_fit fits \code{qgcomp.*} functions to multiply-imputed data sets
-(passed as a \link[mice:mids]{mice::mids} object) and returns the fitted models (as a
-\link[mice:mira]{mice::mira} object).
+qgcomp_fit fits \verb{qgcomp.*} and \verb{qgcomp.emm.*} functions to multiply-imputed
+data sets (a \link[mice:mids]{mice::mids} object) and returns fitted models (a \link[mice:mira]{mice::mira}
+object) for checking, pooling, and plotting.
 }
 \details{
-The \code{imp} and \code{fn} arguments are specific to this function.
-\code{imp} takes the place of \code{data} in the \code{qgcomp.*} function.
-For other arguments, see \code{qgcomp} or \code{qgcompint} package
-documentation.
+Only the \code{imp} and \code{fn} arguments are specific to this function. \code{imp} takes
+the place of \code{data} in the \verb{qgcomp.*} or \verb{qgcomp.emm.*} function. For other
+arguments, see \code{qgcomp} or \code{qgcompint} package documentation.
 }
-\section{Errors}{
-
-Stops if f is not a formula, imp is not a mids object, expnms is not a
-character vector with length ≥1, q cannot be coerced to an integer between
-2 and 100 and is not NULL, or fn is not a qgcomp.* function from the qgcomp
-or qgcompint packages.
-}
-
 \examples{
 \dontrun{
 set.seed(1)
-x1 = rnorm(100)
-x2 = rnorm(100)
-y  = 0.5 + 2*x1 + 4*x2 + rnorm(100, sd = 0.5)
+n  = 100
+x1 = rnorm(n)
+x2 = rnorm(n)
+x3 = rnorm(n)
+z  = rbinom(n, 1, 0.5)
+y  = 1 + 2*x1 + 3*x2 - 4*x3 + z + rnorm(n, sd = 0.5)
 
-dat = data.frame(x1, x2, y)
-amp = mice::ampute(dat, prop = 0.3, mech = 'MAR')$amp
-imp = mice::mice(amp, m = 5, printFLAG = FALSE)
+dat = data.frame(x1, x2, x3, z, y)
+dat$x1[sample(n, 10)] = NA
+dat$x2[sample(n, 10)] = NA
+imp = mice::mice(dat, m = 5, maxiter = 2, seed = 1,
+    printFLAG = FALSE)
 
+# with a qgcomp function
 fits = qgcomp_fit(
-    f      = y ~ x1 + x2,
+    f      = y ~ x1 + x2 + x3,
     imp    = imp,
-    expnms = c('x1', 'x2'),
+    expnms = c('x1', 'x2', 'x3'),
     q      = 4,
     fn     = qgcomp.glm.noboot
+)
+
+# with a qgcompint function
+fits_emm = qgcomp_fit(
+    f      = y ~ x1 + x2 + x3,
+    imp    = imp,
+    expnms = c('x1', 'x2', 'x3'),
+    q      = 4,
+    fn     = qgcomp.emm.glm.noboot,
+    emmvar = 'z'
 )
 }
 }
